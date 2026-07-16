@@ -51,7 +51,7 @@ module.exports = (sequelize, DataTypes) => {
       },
 
       password: {
-        type: DataTypes.STRING(255),
+        type: DataTypes.STRING(1000),
         allowNull: false,
         validate: {
           notEmpty: {
@@ -84,11 +84,6 @@ module.exports = (sequelize, DataTypes) => {
       underscored: true,
       createdAt: "created_at",
       updatedAt: "updated_at",
-      defaultScope: {
-        attributes: {
-          exclude: ["password", "refresh_token"],
-        },
-      },
     },
   );
 

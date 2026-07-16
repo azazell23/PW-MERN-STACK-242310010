@@ -16,6 +16,9 @@ app.use("/api/books", bookRoutes);
 const userRoutes = require("./routes/userRoutes");
 app.use("/api/users", userRoutes);
 
+const authRoutes = require("./routes/authRoutes");
+app.use("/api/auth", authRoutes);
+
 // Test database connection
 db.sequelize
   .authenticate()

@@ -1,15 +1,18 @@
 import Sidebar from "../../components/cms/components/sidebar";
 import Modals from "@/components/ui/modals";
 import "./cms.css";
+import { ProtectedRoute } from "../../contexts/AuthContext";
 
 export default function CMSLayout({ children }) {
   return (
     <>
-      <div className="cms-container">
-        <Sidebar />
-        <main className="main-content p-4">{children}</main>
-      </div>
-      <Modals />
+      <ProtectedRoute>
+        <div className="cms-container">
+          <Sidebar />
+          <main className="main-content p-4">{children}</main>
+        </div>
+        <Modals />
+      </ProtectedRoute>
     </>
   );
 }

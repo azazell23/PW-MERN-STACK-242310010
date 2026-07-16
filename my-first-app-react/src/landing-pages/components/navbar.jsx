@@ -1,3 +1,4 @@
+import { useRouter } from "next/navigation";
 import { Button } from "../ui/button";
 
 export function Navbar() {
@@ -8,6 +9,8 @@ export function Navbar() {
     { id: 4, name: "About", link: "#about" },
     { id: 5, name: "Contact", link: "#contact" },
   ];
+
+  const router = useRouter();
   return (
     <nav
       className={`navbar navbar-expand-lg fixed-top transition-navbar`}
@@ -37,11 +40,17 @@ export function Navbar() {
             ))}
           </ul>
           <div className="d-flex gap-2">
-            <Button className="btn btn-light text-dark">
+            <Button
+              className="btn btn-light text-dark"
+              onClick={() => router.push("/auth/login")}
+            >
               <i className="bi bi-box-arrow-in-right me-2"></i>
               Sign In
             </Button>
-            <Button className="btn btn-warning">
+            <Button
+              className="btn btn-warning"
+              onClick={() => router.push("/auth/signup")}
+            >
               <i className="bi bi-person-plus me-2"></i>
               Sign Up
             </Button>
